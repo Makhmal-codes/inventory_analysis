@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "inventory_analytics"
+version = "0.1.0"
+description = "Inventory KPI analysis with Persian calendar support"
+authors = ["You"]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+openpyxl = "^3.1"
+jdatetime = "^4.1"
+tqdm = "^4.65"
+pydantic = "^2.0"
+pydantic-settings = "^2.0"
+typer = "^0.9"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

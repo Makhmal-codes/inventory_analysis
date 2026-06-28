@@ -1,0 +1,86 @@
+# config.toml
+# =============================================================================
+# Inventory Analytics – Master Configuration
+# Every numeric threshold and behavioural flag used by the application is
+# defined here.  Changing a value immediately affects all KPIs and exports.
+# =============================================================================
+
+[general]
+# Application name (cosmetic)
+app_name = "Inventory Analytics"
+
+# ------------------------------------------------------------
+# Adjustment behaviour
+# "zero"   : ADJUSTMENT_IN adds quantity at cost = 0
+# "current": ADJUSTMENT_IN adds quantity at current average cost
+# ------------------------------------------------------------
+adjustment_cost_policy = "zero"
+
+# If true, every product starts with zero beginning inventory value.
+# This is correct for a brand‑new business that has no opening stock rows.
+beginning_stock_is_zero = true
+
+# ------------------------------------------------------------
+# Currency and number formatting
+# ------------------------------------------------------------
+currency = "IRR"
+thousand_separator_format = "#,##0"
+
+# ------------------------------------------------------------
+# Conditional formatting colours (hex without #)
+# ------------------------------------------------------------
+red_fill   = "FFC7CE"
+red_font   = "9C0006"
+green_fill = "C6EFCE"
+yellow_fill = "FFEB9C"
+grey_fill  = "D9D9D9"
+data_bar_color = "638EC6"
+
+# ------------------------------------------------------------
+# ABC / Pareto classification thresholds (percentages)
+# A items : cumulative profit/revenue <= class_a_threshold
+# B items : <= class_b_threshold
+# C items : rest
+# ------------------------------------------------------------
+abc_class_a_threshold = 80
+abc_class_b_threshold = 95
+
+# ------------------------------------------------------------
+# Inventory Aging bucket boundaries (in days)
+# The age of each remaining purchase lot is compared to today.
+# Buckets: 0‑30, 31‑60, 61‑90, 91‑120, 121‑180, 180+
+# These boundaries can be changed as needed.
+# ------------------------------------------------------------
+aging_buckets = [
+    { name = "0-30 days",   max_days = 30 },
+    { name = "31-60 days",  max_days = 60 },
+    { name = "61-90 days",  max_days = 90 },
+    { name = "91-120 days", max_days = 120 },
+    { name = "121-180 days", max_days = 180 },
+    { name = "180+ days",   max_days = 999999 }   # anything beyond 180
+]
+
+# ------------------------------------------------------------
+# Stockout Risk thresholds (days of coverage)
+# coverage <= urgent_threshold  → "urgent" (red)
+# coverage <= reorder_threshold → "reorder" (yellow)
+# else                          → "safe" (green)
+# ------------------------------------------------------------
+stockout_urgent_threshold  = 3
+stockout_reorder_threshold = 14
+
+# ------------------------------------------------------------
+# Monthly Top Sellers
+# Number of top products to show per month
+# ------------------------------------------------------------
+monthly_top_sellers_count = 30
+
+# ------------------------------------------------------------
+# Excel export – freeze top row on sheets with headers
+# ------------------------------------------------------------
+freeze_top_row = true
+
+# ------------------------------------------------------------
+# Product group mapping file
+# ------------------------------------------------------------
+ product_group_mapping_file = "product_groups.xlsx"   # relative to project root
